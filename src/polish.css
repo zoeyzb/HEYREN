@@ -281,7 +281,7 @@ body { overflow-x: hidden; }
 @media(prefers-reduced-motion:reduce){.rin-call-card,.rin-call-card:hover{transition:none;transform:none}}
 
 /* Darker, higher-contrast robot with a soft floor fade */
-.hero-shell .hero-scene{filter:brightness(1.12) contrast(1.1) saturate(1.15);-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 16%);mask-image:linear-gradient(180deg,#000 74%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 16%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero-shell .hero-scene{filter:none;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 16%);mask-image:linear-gradient(180deg,#000 74%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 16%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .hero-shell .hero-scene[data-voice-state="speaking"]{filter:brightness(1.2) contrast(1.1) saturate(1.35)}
 .hero-shell .hero-orbit-glow{background:radial-gradient(ellipse 44% 46% at 55% 46%,#7c3aed4a,#4c1d951f 55%,transparent 100%),radial-gradient(ellipse 36% 34% at 40% 62%,#84cc1630,transparent 100%)}
 .hero-shell{background:#030404}

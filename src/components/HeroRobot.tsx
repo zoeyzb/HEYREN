@@ -62,7 +62,7 @@ export function HeroRobot() {
       frame = 0;
       if (!visible() || !ready) return;
       const step = previous ? Math.min(now - previous, 40) : 16.7;
-      const blend = 1 - Math.exp(-step / 95);
+      const blend = 1 - Math.exp(-step / 45);
       previous = now;
       const phase = nodAt === undefined ? 1 : Math.min((now - nodAt) / 570, 1);
       const nod = Math.sin(Math.PI * phase) ** 2;
@@ -117,7 +117,7 @@ export function HeroRobot() {
     };
     const showArmImage = () => {
       if (!visible() || disposed) return;
-      if (!armImage.hasAttribute('src')) armImage.src = '/heyrin-arms-mobile.webp?v=3';
+      if (!armImage.hasAttribute('src')) armImage.src = '/heyrin-arms-mobile.webp?v=4';
       if (armImage.complete) showLoadedArmImage();
     };
     const syncArms = () => {
@@ -135,8 +135,9 @@ export function HeroRobot() {
         return;
       }
       if (!poster.complete || !poster.naturalWidth) return;
-      if (!arms.hasAttribute('src')) arms.src = '/heyrin-arms.mp4?v=3';
+      if (!arms.hasAttribute('src')) arms.src = '/heyrin-arms.mp4?v=4';
       arms.muted = true;
+      arms.defaultPlaybackRate = arms.playbackRate = 1.5;
       if (arms.error) showArmImage();
       else if (arms.paused) void arms.play().catch(error => {
         if (error.name !== 'AbortError') showArmImage();
