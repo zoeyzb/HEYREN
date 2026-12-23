@@ -3,10 +3,8 @@ test('desktop: scenario, capabilities, intelligence, industry, FAQ and anchors',
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/');
   await expect(page.locator('#home')).toBeVisible();
-  await expect(page.locator('#reviews .rin-review-grid > .rin-review-card')).toHaveCount(8);
-  await expect(page.locator('#reviews .rin-review-card img')).toHaveCount(0);
-  await expect(page.locator('#reviews .rin-review-grid')).toHaveCSS('display', 'grid');
-  await expect(page.locator('#reviews .rin-review-duplicate')).toHaveCount(0);
+  await expect(page.locator('#reviews .rin-call-card')).toHaveCount(6);
+  await expect(page.locator('#reviews blockquote')).toHaveCount(0);
   const sectionOrder = await page.locator('main > section').evaluateAll(els => els.map(el => el.id).filter(Boolean));
   expect(sectionOrder.slice(0, 6)).toEqual(['home', 'how-it-works', 'experience', 'capabilities', 'industries', 'reviews']);
   await expect(page.getByRole('tab',{name:/Appointment booking/})).toHaveAttribute('aria-selected','true');

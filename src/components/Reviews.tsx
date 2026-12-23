@@ -1,51 +1,39 @@
-import { Quote } from 'lucide-react';
+import { CalendarCheck, Clock, FileText, MapPin, PhoneForwarded, UserCheck } from 'lucide-react';
 
-const stories = [
-  { quote: 'I got an answer straight away, and I knew exactly what would happen next.', name: 'Olivia Bennett', role: 'Home services' },
-  { quote: 'I did not have to explain the same thing twice.', name: 'Marcus Reed', role: 'Operations' },
-  { quote: 'It was easy to get the details across and move on with my day.', name: 'Maya Collins', role: 'Property management' },
-  { quote: 'By the time the team followed up, the important details were already there.', name: 'Ethan Brooks', role: 'Professional services' },
-  { quote: 'I could ask a straightforward question and get a useful answer instead of being left waiting for a callback.', name: 'Sofia Hayes', role: 'Customer experience' },
-  { quote: 'It felt like the business was ready to help, even when the team was busy with other customers.', name: 'Daniel Foster', role: 'Field services' },
-  { quote: 'The next step was clear, and I knew what information was needed.', name: 'Chloe Morgan', role: 'Local business' },
-  { quote: 'A much more considered first impression: clear answers, less back-and-forth, and a proper follow-through.', name: 'Noah Carter', role: 'Service operations' },
+// Illustrative scenarios, not customer testimonials.
+const calls = [
+  { type: 'Urgent repair', icon: MapPin, caller: 'My kitchen sink is leaking. Can someone come today?', reply: 'I can help. What is the address? I will check today’s availability.', result: 'Visit request captured' },
+  { type: 'Booking', icon: CalendarCheck, caller: 'I need to move my appointment to Friday.', reply: 'Sure. Would Friday morning or afternoon suit you better?', result: 'New time requested' },
+  { type: 'After hours', icon: Clock, caller: 'Are you still open? I did not expect anyone to pick up.', reply: 'The team is away, but I can take the details for the morning.', result: 'Message ready for the team' },
+  { type: 'New lead', icon: UserCheck, caller: 'I am looking for a quote for two properties.', reply: 'Happy to. Where are they, and when would you like to start?', result: 'Lead details collected' },
+  { type: 'Common question', icon: FileText, caller: 'What do I need to bring to my first visit?', reply: 'I will go through the checklist your team approved.', result: 'Answer given' },
+  { type: 'Human handoff', icon: PhoneForwarded, caller: 'This is complicated. Can I speak to a person?', reply: 'Of course. I will pass on what you have told me so you do not repeat it.', result: 'Handed to your team' },
 ];
-
-function StoryCard({ story, index }: { story: typeof stories[number]; index: number }) {
-  return (
-    <article className="rin-review-card">
-      <div className="rin-review-card-top">
-        <span className="rin-review-index">0{index + 1}</span>
-        <Quote size={22} aria-hidden="true" />
-      </div>
-      <blockquote>“{story.quote}”</blockquote>
-      <div className="rin-review-person">
-        <div>
-          <strong>{story.name}</strong>
-          <span>{story.role}</span>
-        </div>
-      </div>
-    </article>
-  );
-}
 
 export function Reviews() {
   return (
     <section id="reviews" className="rin-section rin-reviews">
       <div className="rin-container">
         <div className="rin-overline">
-          <span>05 / CUSTOMER STORIES</span>
+          <span>05 / EXAMPLE CALLS</span>
           <span>THE DIFFERENCE IS IN THE DETAILS</span>
         </div>
         <div className="rin-heading-row">
-          <h2>A better first impression<br /><em>speaks for itself.</em></h2>
-          <p>What callers remember after they hang up.</p>
+          <h2>What a good first answer<br /><em>sounds like.</em></h2>
+          <p>Six illustrative calls showing how Heyrin is designed to respond.</p>
         </div>
-        <div className="rin-review-grid">
-          {stories.map((story, index) => <StoryCard key={story.name} story={story} index={index} />)}
+        <div className="rin-call-grid">
+          {calls.map(({ type, icon: Icon, caller, reply, result }) => (
+            <article className="rin-call-card" key={type}>
+              <header><span className="rin-call-icon"><Icon size={16} aria-hidden="true" /></span><span>{type}</span></header>
+              <p className="rin-call-caller"><small>Caller</small>{caller}</p>
+              <p className="rin-call-reply"><small>Heyrin</small>{reply}</p>
+              <footer>{result}</footer>
+            </article>
+          ))}
         </div>
         <div className="rin-review-bottom">
-          <span className="rin-mini-label">BUILT AROUND REAL CONVERSATIONS</span>
+          <span className="rin-mini-label">EXAMPLE SCENARIOS</span>
           <a href="#contact" className="rin-text-link">Design your customer experience <span aria-hidden="true">↗</span></a>
         </div>
       </div>

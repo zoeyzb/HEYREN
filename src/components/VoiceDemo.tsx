@@ -141,14 +141,14 @@ export function VoiceDemo() {
           {SCENARIOS.map((item, i) => <button key={item.id} type="button" role="tab" aria-selected={i===scenario} onClick={() => switchScenario(i)} className={`rin-scenario ${i===scenario?'is-selected':''}`}>
             <span className="rin-mini-label">{item.kicker}</span><strong>{item.title}</strong><span>{item.subtitle}</span><ArrowUpRight size={18} aria-hidden="true"/>
           </button>)}
-          <p className="rin-demo-label"><CircleDot size={12}/> Recorded conversation · Explore the workflow</p>
+          <p className="rin-demo-label"><CircleDot size={12}/> Sample conversation · Explore the workflow</p>
         </div>
         <div className="rin-call-console" role="tabpanel" aria-label={selected.title}>
           <div className="rin-call-top"><div><span className="rin-status-light"/><span>HEYRIN / CONVERSATION PREVIEW</span></div><span className="rin-mono">00:{String(displaySeconds).padStart(2,'0')}</span></div>
           <div className="rin-call-stage">
             <div className="rin-call-halo" aria-hidden="true"><div className={`rin-orb ${playing || audioPlaying?'is-speaking':''}`}><div className="rin-orb-core"/><span className="rin-orb-ring a"/><span className="rin-orb-ring b"/></div></div>
             <div className="rin-call-live">
-              <span className="rin-mini-label">{complete ? 'CONVERSATION COMPLETE' : audioPlaying ? 'PLAYING RECORDED CONVERSATION' : playing ? 'PLAYING TRANSCRIPT' : 'PLAYBACK PAUSED'}</span>
+              <span className="rin-mini-label">{complete ? 'CONVERSATION COMPLETE' : audioPlaying ? 'PLAYING SAMPLE CONVERSATION' : playing ? 'PLAYING TRANSCRIPT' : 'PLAYBACK PAUSED'}</span>
               <div className="rin-call-speaking"><Headphones size={16}/>{last?.speaker || 'Ren'} <span>/</span> {selected.title}</div>
               <Wave active={(playing || audioPlaying) && !complete} speaker={last?.speaker === 'Caller' ? 'caller' : 'agent'}/>
             </div>
@@ -159,7 +159,7 @@ export function VoiceDemo() {
           <div className="rin-console-controls">
             <div className="rin-progress" role="progressbar" aria-label="Demo playback progress" aria-valuenow={Math.round(elapsed / duration * 100)} aria-valuemin={0} aria-valuemax={100}><span style={{width:`${elapsed/duration*100}%`}}/></div>
             {audioError && <p className="rin-audio-error" role="status">The recording could not load. Please try again.</p>}
-            <div className="rin-controls-line"><div className="rin-mono">RECORDED CALL / {String(Math.ceil(duration/1000)).padStart(2,'0')} SEC</div><div><button aria-label={audioPlaying ? 'Stop spoken demo' : 'Listen to spoken demo'} title={audioPlaying ? 'Stop audio' : 'Listen to audio'} onClick={listenToScenario}>{audioPlaying ? <VolumeX size={16}/> : <Volume2 size={16}/>}<span>{audioPlaying ? 'Stop audio' : 'Listen'}</span></button><button aria-label="Replay conversation" title="Replay conversation" onClick={replay}><RotateCcw size={17}/></button><button className="rin-play-btn" aria-label={playing?'Pause conversation':'Play conversation'} title={playing?'Pause':'Play'} onClick={() => { if (complete) replay(); else { if (audioPlaying) stopAudio(); setPlaying(p=>!p); } }}>{playing?<Pause size={17} fill="currentColor"/>:<Play size={17} fill="currentColor"/>}{playing?'Pause':complete?'Replay':'Play'}</button></div></div>
+            <div className="rin-controls-line"><div className="rin-mono">SAMPLE CALL / {String(Math.ceil(duration/1000)).padStart(2,'0')} SEC</div><div><button aria-label={audioPlaying ? 'Stop spoken demo' : 'Listen to spoken demo'} title={audioPlaying ? 'Stop audio' : 'Listen to audio'} onClick={listenToScenario}>{audioPlaying ? <VolumeX size={16}/> : <Volume2 size={16}/>}<span>{audioPlaying ? 'Stop audio' : 'Listen'}</span></button><button aria-label="Replay conversation" title="Replay conversation" onClick={replay}><RotateCcw size={17}/></button><button className="rin-play-btn" aria-label={playing?'Pause conversation':'Play conversation'} title={playing?'Pause':'Play'} onClick={() => { if (complete) replay(); else { if (audioPlaying) stopAudio(); setPlaying(p=>!p); } }}>{playing?<Pause size={17} fill="currentColor"/>:<Play size={17} fill="currentColor"/>}{playing?'Pause':complete?'Replay':'Play'}</button></div></div>
           </div>
         </div>
         <aside className="rin-outcome">
